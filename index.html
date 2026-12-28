@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Taberna de San Francisco • Abacería • Tapas bar | San Fernando, Cádiz</title>
+  <meta name="description" content="Abacería y tapas bar en San Fernando, Cádiz (Calle Almte. Faustino Ruiz, 7). Chacinas al corte, queso Payoyo, atún de almadraba, desayunos taberneros y reservas directas." />
+
+  <!-- Tipografías Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F8F5EE',
+            parchmentDark: '#EFE9DC',
+            ivory: '#FFFFFF',
+            bottle: '#1B3022',
+            bottleDeep: '#122117',
+            charcoal: '#1C1B18',
+            gold: '#B8893A',
+            goldSoft: '#D1A65A',
+            burgundy: '#6E262C',
+            burgundyDark: '#521A1F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 14px 36px -14px rgba(28, 27, 24, 0.09)',
+            'card-hover': '0 22px 44px -16px rgba(27, 48, 34, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F5EE;
+      color: #1C1B18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Textura arquitectónica sutil para fondos oscuros de abacería */
+    .bg-taberna-texture {
+      background-color: #1B3022;
+      background-image:
+        radial-gradient(rgba(184, 137, 58, 0.12) 1px, transparent 0),
+        linear-gradient(135deg, rgba(18, 33, 23, 0.92) 0%, rgba(27, 48, 34, 0.96) 100%);
+      background-size: 26px 26px, 100% 100%;
+    }
+
+    /* Fallback arquitectónico elegante cuando aún no existen fachada.jpg o barra.jpg */
+    .local-photo-fallback {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(184, 137, 58, 0.24), transparent 55%),
+        linear-gradient(145deg, #1B3022 0%, #122117 65%, #2B181A 100%);
+    }
+
+    /* Ocultar scrollbar en pestañas horizontales móviles */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Transición elegante en tarjetas de platos */
+    .dish-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .dish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px -16px rgba(27, 48, 34, 0.16);
+      border-color: rgba(184, 137, 58, 0.55);
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal-in {
+      animation: modalSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/25 selection:text-bottle">
+
+  <!-- ==================== CABECERA EDITORIAL FIJA ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-bottleDeep/95 backdrop-blur-md border-b border-gold/25 text-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logotipo con soporte ./img/logo/logo.png + fallback SVG limpio -->
+        <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="relative w-12 h-12 rounded-full border border-gold/60 bg-bottle flex items-center justify-center overflow-hidden shadow-inner shrink-0 group-hover:border-gold transition-colors">
+            <img
+              src="./img/logo/logo.png"
+              alt="Logotipo La Taberna de San Francisco"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Fallback SVG Corporativo (Catavinos de Jerez & Laurel) -->
+            <svg class="hidden w-7 h-7 text-gold" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="18" r="15.5" stroke-opacity="0.35" stroke-dasharray="2 2" />
+              <path d="M12.5 8.5h11l-1.2 7.8c-.38 2.45-2.2 4.1-4.3 4.1s-3.92-1.65-4.3-4.1L12.5 8.5z" />
+              <path d="M18 20.4v7.1" />
+              <path d="M13 27.5h10" />
+              <path d="M13.2 13h9.6" stroke-opacity="0.6" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-editorial text-xl sm:text-2xl font-semibold tracking-wide text-parchment">
+              La Taberna de San Francisco
+            </span>
+            <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-gold font-semibold">
+              Abacería • Tapas bar
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-parchment/85">
+          <a href="#inicio" class="hover:text-gold transition-colors py-2">Inicio</a>
+          <a href="#destacados" class="hover:text-gold transition-colors py-2">Destacados</a>
+          <a href="#carta" class="hover:text-gold transition-colors py-2">Carta &amp; Alérgenos</a>
+          <a href="#ambiente" class="hover:text-gold transition-colors py-2">La Abacería</a>
+          <a href="#ubicacion" class="hover:text-gold transition-colors py-2">Ubicación</a>
+        </nav>
+
+        <!-- Botones Header -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="tel:+34644027592" class="hidden xl:inline-flex items-center gap-2 text-xs font-semibold text-parchment/85 hover:text-gold px-3.5 py-2.5 rounded-full border border-white/15 hover:border-gold/50 transition-colors">
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            644 02 75 92
+          </a>
+          <button onclick="openBookingModal()" class="inline-flex items-center gap-2 bg-gold hover:bg-goldSoft text-charcoal font-bold text-sm px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-bottle text-gold flex items-center justify-center text-[11px] font-extrabold">G</span>
+            Reservar Mesa
+          </button>
+        </div>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl border border-white/15 text-parchment hover:border-gold hover:text-gold transition-colors">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-bottleDeep border-t border-gold/20 px-4 pt-3 pb-6 space-y-1.5">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-parchment hover:bg-white/5 hover:text-gold">Inicio</a>
+      <a href="#destacados" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-parchment hover:bg-white/5 hover:text-gold">Destacados del Menú</a>
+      <a href="#carta" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-parchment hover:bg-white/5 hover:text-gold">Carta Completa &amp; Alérgenos</a>
+      <a href="#ambiente" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-parchment hover:bg-white/5 hover:text-gold">Nuestra Abacería</a>
+      <a href="#ubicacion" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-parchment hover:bg-white/5 hover:text-gold">Horarios y Ubicación</a>
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <a href="tel:+34644027592" class="flex items-center justify-center py-3 px-4 rounded-xl border border-gold/40 text-parchment text-sm font-semibold">
+          644 02 75 92
+        </a>
+        <button onclick="openBookingModal(); toggleMobileMenu(false);" class="flex items-center justify-center py-3 px-4 rounded-xl bg-gold text-charcoal text-sm font-bold">
+          Reservar Mesa
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO EDITORIAL ==================== -->
+  <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 bg-taberna-texture text-parchment overflow-hidden">
+    <div class="absolute -top-28 -right-28 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-burgundy/25 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Columna Narrativa -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-gold/35">
+            <span class="text-gold font-bold text-sm">4,6 ★</span>
+            <span class="text-xs sm:text-sm text-parchment/85 font-medium">531 reseñas en Google</span>
+            <span class="text-gold/50">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-goldSoft font-semibold">San Fernando, Cádiz</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.07] tracking-tight text-parchment">
+            Abacería isleña, producto al corte y <span class="italic text-goldSoft font-normal">tapas con alma</span> en La Isla
+          </h1>
+
+          <p class="text-base sm:text-lg text-parchment/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            En <strong class="text-parchment font-semibold">Calle Almirante Faustino Ruiz, 7</strong> reunimos lo mejor de las antiguas abacerías gaditanas y la cocina tabernera actual: desde desayunos con mollete y salmorejo hasta chacinas ibéricas, queso Payoyo, atún encebollado y vinos del Marco.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-1">
+            <button onclick="openBookingModal()" class="inline-flex items-center justify-center gap-3 bg-gold hover:bg-goldSoft text-charcoal font-bold text-base px-7 py-4 rounded-2xl shadow-lg transition-all cursor-pointer">
+              <span class="w-6 h-6 rounded-full bg-bottle text-gold flex items-center justify-center text-xs font-extrabold">G</span>
+              Reservar con Google / Mesa
+            </button>
+            <a href="#carta" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 text-parchment border border-gold/40 font-semibold text-base px-7 py-4 rounded-2xl transition-all">
+              Explorar Carta Completa
+            </a>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm text-parchment/75 border-t border-white/10">
+            <span class="inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              Salón Abacería &amp; Terraza
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              Opciones Vegetarianas y Veganas
+            </span>
+            <span id="live-status-hero" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 font-medium">
+              Comprobando horario...
+            </span>
+          </div>
+        </div>
+
+        <!-- Columna Visual: Composición Fachada & Barra con Fallback Arquitectónico -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <!-- Marco principal Fachada -->
+            <div class="rounded-3xl overflow-hidden border-2 border-gold/45 shadow-2xl aspect-[4/3] local-photo-fallback relative">
+              <img
+                src="./img/local/fachada.jpg"
+                alt="Fachada de La Taberna de San Francisco en San Fernando"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Fallback Arquitectónico Elegante si aún no está fachada.jpg -->
+              <div class="hidden w-full h-full p-8 flex flex-col justify-between text-parchment">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] uppercase tracking-[0.28em] text-gold font-bold">La Isla · Cádiz</span>
+                  <span class="px-3 py-1 rounded-full bg-burgundy text-parchment text-[11px] font-semibold">Abacería &amp; Tapas</span>
+                </div>
+                <div class="my-auto text-center space-y-2 py-4 border-y border-gold/30">
+                  <p class="font-editorial text-3xl font-semibold text-parchment">La Taberna de San Francisco</p>
+                  <p class="text-xs tracking-[0.22em] uppercase text-goldSoft">C. Almte. Faustino Ruiz, 7</p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-parchment/75">
+                  <span>Desayunos · Almuerzos · Tapeo</span>
+                  <span class="text-gold font-semibold">Tel. 644 02 75 92</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta Flotante de Especialidad -->
+            <div class="mt-4 sm:-mt-8 sm:mx-5 relative z-10 rounded-2xl bg-parchment text-charcoal p-5 shadow-editorial border border-gold/40">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.24em] text-burgundy font-bold">Desde las 08:30 h</span>
+                  <p class="font-editorial text-xl font-bold text-charcoal">Desayunos Taberneros, Chacinas &amp; Guisos</p>
+                </div>
+                <a href="#carta" class="shrink-0 w-10 h-10 rounded-full bg-bottle text-gold flex items-center justify-center hover:bg-bottleDeep transition-colors" aria-label="Ir a la carta">
+                  →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DESTACADOS DEL MENÚ ==================== -->
+  <section id="destacados" class="py-16 sm:py-24 bg-parchment border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="space-y-2">
+          <span class="text-xs uppercase tracking-[0.28em] text-burgundy font-bold">Selección Imprescindible</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-charcoal">
+            Destacados del Menú
+          </h2>
+        </div>
+        <p class="text-sm text-charcoal/75 max-w-md">
+          Los bocados más celebrados por nuestros clientes habituales en San Fernando, elaborados al momento con producto fresco.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Destacado 1: Papas bravas con alioli -->
+        <article class="dish-card bg-ivory rounded-3xl overflow-hidden border border-charcoal/10 shadow-editorial flex flex-col">
+          <div class="relative aspect-[16/10] bg-parchmentDark overflow-hidden">
+            <img
+              src="./img/carta/empezamos/papas-bravas.jpg"
+              alt="Papas bravas con alioli"
+              class="w-full h-full object-cover"
+              onerror="handleDishImageError(this, 'Empezamos')"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-burgundy text-parchment text-[11px] font-bold uppercase tracking-wider shadow">
+              Popular · Favorito
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-editorial text-2xl font-bold text-charcoal">Papas bravas con alioli</h3>
+                <span class="text-lg font-bold text-gold shrink-0">5,50 €</span>
+              </div>
+              <p class="text-sm text-charcoal/75">Uno de los favoritos de la casa, crujientes y acompañadas de nuestro alioli suave.</p>
+            </div>
+            <div class="pt-3 border-t border-parchmentDark flex items-center justify-between text-xs">
+              <span class="text-charcoal/65 font-medium">Sección: Empezamos</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-semibold">🥚 Huevo</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Destacado 2: Pavías de merluza -->
+        <article class="dish-card bg-ivory rounded-3xl overflow-hidden border border-charcoal/10 shadow-editorial flex flex-col">
+          <div class="relative aspect-[16/10] bg-parchmentDark overflow-hidden">
+            <img
+              src="./img/carta/de-la-mar/pavia-merluza.jpg"
+              alt="Pavías de merluza"
+              class="w-full h-full object-cover"
+              onerror="handleDishImageError(this, 'De la mar')"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-bottle text-goldSoft text-[11px] font-bold uppercase tracking-wider shadow">
+              Destacado del Menú
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-editorial text-2xl font-bold text-charcoal">Pavías de merluza</h3>
+                <span class="text-lg font-bold text-gold shrink-0">5,90 €</span>
+              </div>
+              <p class="text-sm text-charcoal/75">Fritura gaditana dorada y jugosa en su interior, un clásico marinero imprescindible.</p>
+            </div>
+            <div class="pt-3 border-t border-parchmentDark flex items-center justify-between text-xs">
+              <span class="text-charcoal/65 font-medium">Sección: De la mar</span>
+              <div class="flex gap-1.5">
+                <span class="px-2 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-semibold">🌾 Gluten</span>
+                <span class="px-2 py-1 rounded-lg bg-blue-50 text-blue-900 border border-blue-200 font-semibold">🐟 Pescado</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Destacado 3: Ensaladilla con mojama de Barbate -->
+        <article class="dish-card bg-ivory rounded-3xl overflow-hidden border border-charcoal/10 shadow-editorial flex flex-col">
+          <div class="relative aspect-[16/10] bg-parchmentDark overflow-hidden">
+            <img
+              src="./img/carta/empezamos/ensaladilla-mojama.jpg"
+              alt="Ensaladilla con mojama de Barbate"
+              class="w-full h-full object-cover"
+              onerror="handleDishImageError(this, 'Empezamos')"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-burgundy text-parchment text-[11px] font-bold uppercase tracking-wider shadow">
+              Clásico Gaditano
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-editorial text-2xl font-bold text-charcoal">Ensaladilla con mojama de Barbate</h3>
+                <span class="text-lg font-bold text-gold shrink-0">4,90 €</span>
+              </div>
+              <p class="text-sm text-charcoal/75">Cremosa ensaladilla casera coronada con lascas de mojama extra de Barbate.</p>
+            </div>
+            <div class="pt-3 border-t border-parchmentDark flex items-center justify-between text-xs">
+              <span class="text-charcoal/65 font-medium">Sección: Empezamos</span>
+              <div class="flex gap-1.5">
+                <span class="px-2 py-1 rounded-lg bg-blue-50 text-blue-900 border border-blue-200 font-semibold">🐟 Pescado</span>
+                <span class="px-2 py-1 rounded-lg bg-yellow-50 text-yellow-900 border border-yellow-200 font-semibold">🥚 Huevo</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CARTA COMPLETA Y FILTRO DE 14 ALÉRGENOS UE ==================== -->
+  <section id="carta" class="py-20 sm:py-28 bg-parchmentDark/55 border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado y Buscador -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2.5">
+          <span class="text-xs uppercase tracking-[0.28em] text-burgundy font-bold">Carta Oficial &amp; Transparencia Alimentaria</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-charcoal">
+            Nuestra Carta Completa
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/75 max-w-2xl">
+            Filtra por sección o excluye alérgenos (Reglamento UE 1169/2011) para visualizar al instante los platos aptos para ti.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-80">
+          <label for="search-input" class="sr-only">Buscar en la carta</label>
+          <div class="relative">
+            <svg class="w-5 h-5 text-charcoal/45 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Buscar plato o ingrediente..."
+              class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-ivory border border-charcoal/15 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 shadow-sm"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Exclusión de los 14 Alérgenos UE -->
+      <div class="bg-ivory rounded-3xl p-5 sm:p-6 border border-gold/35 shadow-editorial mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0 font-bold">
+              !
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-charcoal">Filtro de Alérgenos — Pulsa para EXCLUIR platos que contengan:</h3>
+              <p class="text-xs text-charcoal/65">Mostraremos únicamente las propuestas libres de los alérgenos marcados.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="toggle-14-allergens" type="button" class="text-xs font-bold text-bottle hover:text-gold underline underline-offset-4 cursor-pointer">
+              Mostrar los 14 alérgenos UE
+            </button>
+            <button id="clear-allergens-btn" type="button" class="hidden text-xs font-bold bg-burgundy hover:bg-burgundyDark text-parchment px-3.5 py-1.5 rounded-full transition-colors cursor-pointer">
+              Limpiar (<span id="excluded-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="allergen-buttons-wrap" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Pestañas de las 7 Secciones Exactas -->
+      <div id="section-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6" role="tablist" aria-label="Secciones de la carta"></div>
+
+      <!-- Contador dinámico de platos aptos -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 mb-6 text-xs sm:text-sm">
+        <p id="menu-counter" class="font-semibold text-bottle">Mostrando 31 platos aptos</p>
+        <span class="text-charcoal/60">Precios en Euros (€) · IVA incluido</span>
+      </div>
+
+      <!-- Contenedor de Secciones y Tarjetas -->
+      <div id="menu-sections-container" class="space-y-12"></div>
+
+      <!-- Mensaje cuando no hay coincidencias -->
+      <div id="empty-menu-box" class="hidden bg-ivory rounded-3xl p-10 text-center border border-gold/30 space-y-4">
+        <p class="font-editorial text-2xl font-semibold text-charcoal">Ningún plato coincide con los filtros actuales</p>
+        <p class="text-sm text-charcoal/70 max-w-md mx-auto">Prueba a desmarcar algún alérgeno o borrar el texto de búsqueda. En sala podemos adaptar varias elaboraciones al momento.</p>
+        <button onclick="resetAllFilters()" class="px-6 py-3 rounded-xl bg-bottle text-parchment text-sm font-semibold hover:bg-bottleDeep transition-colors cursor-pointer">
+          Mostrar toda la carta
+        </button>
+      </div>
+
+      <!-- Leyenda Oficial de los 14 Alérgenos UE -->
+      <div class="mt-14 bg-ivory rounded-3xl p-6 sm:p-8 border border-charcoal/10 space-y-5">
+        <h4 class="text-xs uppercase tracking-[0.24em] text-bottle font-bold">
+          Leyenda Oficial de Alérgenos (Reglamento UE 1169/2011)
+        </h4>
+        <div id="allergen-legend" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+        <p class="pt-4 border-t border-parchmentDark text-xs text-charcoal/70 italic">
+          * Si padeces alguna alergia o intolerancia alimentaria severa, comunícalo siempre a nuestro personal antes de realizar tu pedido para evitar posibles trazas cruzadas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AMBIENTE DEL LOCAL (ABACERÍA Y BARRA) ==================== -->
+  <section id="ambiente" class="py-20 sm:py-28 bg-parchment border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Imagen Barra ./img/local/barra.jpg con fallback -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl overflow-hidden border-2 border-gold/35 shadow-editorial aspect-[4/3] local-photo-fallback relative">
+            <img
+              src="./img/local/barra.jpg"
+              alt="Barra y abacería de La Taberna de San Francisco"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full p-8 sm:p-10 flex flex-col justify-between text-parchment">
+              <span class="text-xs uppercase tracking-[0.28em] text-gold font-bold">Abacería • Tapas Bar</span>
+              <div class="space-y-3 my-auto">
+                <p class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">
+                  “El encuentro entre el despacho de vinos tradicional y el tapeo isleño”
+                </p>
+                <div class="w-16 h-0.5 bg-gold"></div>
+              </div>
+              <p class="text-xs text-parchment/75">Salón interior climatizado y terraza en Calle Almirante Faustino Ruiz, 7</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texto Editorial -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs uppercase tracking-[0.28em] text-burgundy font-bold">Nuestra Esencia</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-charcoal leading-tight">
+            Tradición gaditana desde el desayuno hasta la última tapa
+          </h2>
+          <p class="text-base text-charcoal/80 leading-relaxed">
+            En <strong>La Taberna de San Francisco</strong> cuidamos cada momento del día en pleno centro de San Fernando. Comenzamos temprano con nuestros <em>Desayunos Taberneros</em> (mollete, viena o pan de semillas con aceite, salmorejo o jamón ibérico y zumo natural) y continuamos al mediodía y por la noche con producto al corte y cocina casera.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-ivory border border-gold/25">
+              <p class="font-editorial text-xl font-bold text-bottle">Producto de Origen</p>
+              <p class="text-xs text-charcoal/75 mt-1">Chicharrones al corte, queso de cabra Payoyo, jamón ibérico y mojama de Barbate.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-ivory border border-gold/25">
+              <p class="font-editorial text-xl font-bold text-bottle">Cocina con Carácter</p>
+              <p class="text-xs text-charcoal/75 mt-1">Brioche de pringá, pan bao de atún encebollado, lardones al Payoyo y flamenquín casero.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESERVAS ("RESERVAR CON GOOGLE" + WHATSAPP) Y UBICACIÓN ==================== -->
+  <section id="ubicacion" class="py-20 sm:py-28 bg-taberna-texture text-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <!-- Bloque Superior: Módulo de Reservas -->
+      <div class="rounded-3xl bg-ivory text-charcoal overflow-hidden shadow-2xl border border-gold/40">
+        <div class="grid lg:grid-cols-12">
+          <!-- Lateral Informativo -->
+          <div class="lg:col-span-5 bg-bottle text-parchment p-8 sm:p-10 flex flex-col justify-between space-y-8 border-b lg:border-b-0 lg:border-r border-gold/25">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/35 text-xs font-semibold text-goldSoft">
+                <span class="w-4 h-4 rounded-full bg-white text-charcoal flex items-center justify-center font-extrabold text-[10px]">G</span>
+                Reservar con Google · Confirmación Directa
+              </div>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold leading-tight">
+                Reserva tu mesa en La Taberna
+              </h2>
+              <p class="text-sm text-parchment/80 leading-relaxed">
+                Elige fecha, zona (Salón Abacería o Terraza), turno y hora. Al confirmar, podrás enviar tu reserva directamente por WhatsApp al <strong class="text-goldSoft">644 02 75 92</strong> sin esperas.
+              </p>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm text-parchment/85">
+              <div class="flex items-center gap-3">
+                <span class="text-gold font-bold">✓</span>
+                <span>Salón Abacería climatizado o Terraza exterior</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-gold font-bold">✓</span>
+                <span>Turnos de Desayunos, Almuerzo y Cena / Tapeo</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-gold font-bold">✓</span>
+                <span>Atención personalizada para alergias e intolerancias</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/15 flex flex-wrap gap-3">
+              <a href="tel:+34644027592" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-parchment text-xs font-semibold transition-colors">
+                Llamar: 644 02 75 92
+              </a>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Calle+Almirante+Faustino+Ruiz+7,+11100+San+Fernando,+Cadiz"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold text-charcoal text-xs font-bold hover:bg-goldSoft transition-colors"
+              >
+                Cómo llegar (Maps) ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulario de Reserva -->
+          <div class="lg:col-span-7 p-8 sm:p-10">
+            <div id="inline-booking-slot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque Inferior: Mapa y Horarios -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 bg-bottleDeep/90 rounded-3xl p-7 sm:p-9 border border-gold/30 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-parchment">Horarios &amp; Contacto</h3>
+              <span id="schedule-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                Abierto
+              </span>
+            </div>
+            <ul id="weekly-hours-list" class="space-y-2 text-xs sm:text-sm"></ul>
+          </div>
+
+          <div class="pt-4 border-t border-white/15 space-y-3 text-sm">
+            <p><strong class="text-goldSoft">Dirección:</strong> Calle Almte. Faustino Ruiz, 7, 11100 San Fernando, Cádiz</p>
+            <p><strong class="text-goldSoft">Teléfono:</strong> <a href="tel:+34644027592" class="underline hover:text-gold">+34 644 02 75 92</a></p>
+            <div class="pt-2">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Calle+Almirante+Faustino+Ruiz+7,+11100+San+Fernando,+Cadiz"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gold hover:bg-goldSoft text-charcoal font-bold text-sm transition-colors"
+              >
+                Abrir ruta en Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-gold/35 shadow-xl min-h-[360px] bg-bottleDeep">
+          <iframe
+            title="Mapa de La Taberna de San Francisco en San Fernando, Cádiz"
+            src="https://maps.google.com/maps?q=Calle%20Almirante%20Faustino%20Ruiz%2C%207%2C%2011100%20San%20Fernando%2C%20C%C3%A1diz&t=&z=17&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[360px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-parchment/75 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full border border-gold/50 bg-bottle flex items-center justify-center overflow-hidden">
+            <img
+              src="./img/logo/logo.png"
+              alt="Logo La Taberna de San Francisco"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-6 h-6 text-gold" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.5 8.5h11l-1.2 7.8c-.38 2.45-2.2 4.1-4.3 4.1s-3.92-1.65-4.3-4.1L12.5 8.5z" />
+              <path d="M18 20.4v7.1" />
+              <path d="M13 27.5h10" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-editorial text-2xl font-semibold text-parchment">La Taberna de San Francisco</p>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-gold font-semibold">Abacería • Tapas bar · San Fernando, Cádiz</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-sm">
+          <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+          <a href="#destacados" class="hover:text-gold transition-colors">Destacados</a>
+          <a href="#carta" class="hover:text-gold transition-colors">Carta &amp; Alérgenos</a>
+          <a href="#ubicacion" class="hover:text-gold transition-colors">Reservas y Horarios</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-parchment/55">
+        <p>© <span id="year-span"></span> La Taberna de San Francisco • Abacería • Tapas bar. Calle Almte. Faustino Ruiz, 7 · 11100 San Fernando.</p>
+        <p>Teléfono y WhatsApp: <a href="tel:+34644027592" class="text-goldSoft font-semibold">644 02 75 92</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE RESERVA RÁPIDA ==================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="bg-ivory text-charcoal w-full max-w-xl rounded-3xl shadow-2xl border border-gold/45 overflow-hidden animate-modal-in max-h-[92vh] overflow-y-auto">
+      <div class="bg-bottle text-parchment px-6 py-5 flex items-center justify-between border-b border-gold/30">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-white text-charcoal flex items-center justify-center font-extrabold text-sm">G</span>
+          <div>
+            <h3 id="modal-heading" class="font-editorial text-2xl font-semibold leading-none">Reservar Mesa</h3>
+            <p class="text-[11px] uppercase tracking-wider text-goldSoft mt-1">La Taberna de San Francisco · 644 02 75 92</p>
+          </div>
+        </div>
+        <button onclick="closeBookingModal()" aria-label="Cerrar ventana" class="p-2 rounded-full hover:bg-white/10 text-parchment/80 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div id="modal-booking-slot" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. LOS 14 ALÉRGENOS OFICIALES DE LA UNIÓN EUROPEA (Reglamento 1169/2011)
+    const ALLERGENS_UE = [
+      { id: 'Gluten', icon: '🌾', featured: true, badgeClass: 'bg-amber-50 text-amber-900 border-amber-200' },
+      { id: 'Lácteos', icon: '🥛', featured: true, badgeClass: 'bg-sky-50 text-sky-900 border-sky-200' },
+      { id: 'Huevo', icon: '🥚', featured: true, badgeClass: 'bg-yellow-50 text-yellow-900 border-yellow-200' },
+      { id: 'Pescado', icon: '🐟', featured: true, badgeClass: 'bg-blue-50 text-blue-900 border-blue-200' },
+      { id: 'Moluscos', icon: '🐚', featured: true, badgeClass: 'bg-indigo-50 text-indigo-900 border-indigo-200' },
+      { id: 'Frutos secos', icon: '🌰', featured: true, badgeClass: 'bg-orange-50 text-orange-900 border-orange-200' },
+      { id: 'Mostaza', icon: '🌭', featured: true, badgeClass: 'bg-lime-50 text-lime-900 border-lime-200' },
+      { id: 'Sésamo', icon: '🌱', featured: true, badgeClass: 'bg-stone-100 text-stone-900 border-stone-300' },
+      { id: 'Soja', icon: '🫘', featured: true, badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200' },
+      { id: 'Crustáceos', icon: '🦐', featured: false, badgeClass: 'bg-rose-50 text-rose-900 border-rose-200' },
+      { id: 'Sulfitos', icon: '🍷', featured: false, badgeClass: 'bg-purple-50 text-purple-900 border-purple-200' },
+      { id: 'Apio', icon: '🥬', featured: false, badgeClass: 'bg-green-50 text-green-900 border-green-200' },
+      { id: 'Cacahuetes', icon: '🥜', featured: false, badgeClass: 'bg-amber-100 text-amber-950 border-amber-300' },
+      { id: 'Altramuces', icon: '🌼', featured: false, badgeClass: 'bg-yellow-100 text-yellow-950 border-yellow-300' }
+    ];
+
+    // 2. CARTA COMPLETA EXACTA (7 SECCIONES Y 31 PLATOS CON RUTAS ./img/carta/...)
+    const CARTA_SECCIONES = [
+      {
+        id: 'empezamos',
+        title: 'Empezamos',
+        subtitle: 'Abacería al corte, aliños gaditanos y entrantes para abrir boca',
+        items: [
+          {
+            name: 'Tabla de Jamón Ibérico',
+            desc: 'Media (5,90 €) o Entera (10,00 €)',
+            price: '5,90 €',
+            img: './img/carta/empezamos/tabla-jamon-iberico.jpg',
+            allergens: [],
+            tag: 'Abacería'
+          },
+          {
+            name: 'Tabla de Queso de Cabra Payoyo',
+            desc: 'Media (5,90 €) o Entera (10,00 €)',
+            price: '5,90 €',
+            img: './img/carta/empezamos/tabla-queso-payoyo.jpg',
+            allergens: ['Lácteos'],
+            tag: 'Sierra de Cádiz'
+          },
+          {
+            name: 'Chicharrón al corte con limón y sal',
+            desc: 'Media (4,90 €) o Entera',
+            price: '4,90 €',
+            img: './img/carta/empezamos/chicharron-corte.jpg',
+            allergens: [],
+            tag: 'Al corte'
+          },
+          {
+            name: 'Tomate aliñado con aguacate y melva',
+            desc: 'Aliño tradicional de la casa',
+            price: '5,90 €',
+            img: './img/carta/empezamos/tomate-melva.jpg',
+            allergens: ['Pescado'],
+            tag: null
+          },
+          {
+            name: 'Ensaladilla con mojama de Barbate',
+            desc: 'Clásico gaditano (Destacado)',
+            price: '4,90 €',
+            img: './img/carta/empezamos/ensaladilla-mojama.jpg',
+            allergens: ['Pescado', 'Huevo'],
+            tag: 'Destacado'
+          },
+          {
+            name: 'Salmorejo de La Taberna',
+            desc: 'Con guarnición tradicional',
+            price: '5,90 €',
+            img: './img/carta/empezamos/salmorejo-taberna.jpg',
+            allergens: ['Gluten'],
+            tag: null
+          },
+          {
+            name: 'Papas bravas con alioli',
+            desc: 'Popular · Uno de los favoritos de la casa',
+            price: '5,50 €',
+            img: './img/carta/empezamos/papas-bravas.jpg',
+            allergens: ['Huevo'],
+            tag: 'Popular'
+          },
+          {
+            name: 'Tempura de verduras con mayonesa de kimchi',
+            desc: 'Crujiente con toque picante suave',
+            price: '6,90 €',
+            img: './img/carta/empezamos/tempura-verduras.jpg',
+            allergens: ['Gluten', 'Huevo', 'Soja'],
+            tag: 'Vegetariano'
+          },
+          {
+            name: 'Croquetas de Jamón Ibérico',
+            desc: '3 unidades (4,50 €) o 5 unidades',
+            price: '4,50 €',
+            img: './img/carta/empezamos/croquetas-jamon.jpg',
+            allergens: ['Gluten', 'Lácteos', 'Huevo'],
+            tag: 'Caseras'
+          },
+          {
+            name: 'Saquitos de setas y foie (4 uds.)',
+            desc: 'Pasta crujiente rellena',
+            price: '4,90 €',
+            img: './img/carta/empezamos/saquitos-setas-foie.jpg',
+            allergens: ['Gluten'],
+            tag: null
+          }
+        ]
+      },
+      {
+        id: 'para-mojar-pan',
+        title: 'Para mojar pan',
+        subtitle: 'Cuchara, huevos camperos y guisos taberneros de toda la vida',
+        items: [
+          {
+            name: 'Huevos rotos con virutas de Jamón Ibérico',
+            desc: 'Ración para compartir',
+            price: '6,90 €',
+            img: './img/carta/para-mojar-pan/huevos-rotos-jamon.jpg',
+            allergens: ['Huevo'],
+            tag: 'Para compartir'
+          },
+          {
+            name: 'Cazuelita de menudo',
+            desc: 'Guiso tradicional de la casa',
+            price: '4,90 €',
+            img: './img/carta/para-mojar-pan/cazuelita-menudo.jpg',
+            allergens: [],
+            tag: 'Receta tradicional'
+          }
+        ]
+      },
+      {
+        id: 'sin-cubiertos',
+        title: 'Sin cubiertos',
+        subtitle: 'Brioches, pan bao y tostas artesanas para disfrutar con las manos',
+        items: [
+          {
+            name: 'Brioche de pringá con mayonesa de berza',
+            desc: 'Fusión tabernera',
+            price: '6,50 €',
+            img: './img/carta/sin-cubiertos/brioche-pringa.jpg',
+            allergens: ['Gluten', 'Huevo', 'Lácteos'],
+            tag: 'Fusión isleña'
+          },
+          {
+            name: 'Pan bao de solomillo de atún encebollado con salsa kimchi',
+            desc: 'Bocado de autor',
+            price: '5,90 €',
+            img: './img/carta/sin-cubiertos/bao-atun.jpg',
+            allergens: ['Gluten', 'Pescado', 'Sésamo'],
+            tag: 'Bocado de autor'
+          },
+          {
+            name: 'Tosta de sobrasada, mantequilla de pera y queso de cabra',
+            desc: 'Contraste dulce y salado',
+            price: '4,80 €',
+            img: './img/carta/sin-cubiertos/tosta-sobrasada.jpg',
+            allergens: ['Gluten', 'Lácteos'],
+            tag: null
+          },
+          {
+            name: 'Tosta de chicharrones con crema de queso Payoyo',
+            desc: 'Especialidad de la casa',
+            price: '5,20 €',
+            img: './img/carta/sin-cubiertos/tosta-chicharrones.jpg',
+            allergens: ['Gluten', 'Lácteos'],
+            tag: 'Especialidad'
+          }
+        ]
+      },
+      {
+        id: 'carnes',
+        title: 'Carnes',
+        subtitle: 'Cortes ibéricos seleccionados y salsas caseras de la sierra',
+        items: [
+          {
+            name: 'Lardones de solomillo con salsa de queso Payoyo',
+            desc: 'Tiernos y cremosos',
+            price: '6,90 €',
+            img: './img/carta/carnes/lardones-payoyo.jpg',
+            allergens: ['Lácteos'],
+            tag: 'Estrella'
+          },
+          {
+            name: 'Presa ibérica con alioli de mostaza caramelizado',
+            desc: 'Al punto',
+            price: '5,80 €',
+            img: './img/carta/carnes/presa-iberica.jpg',
+            allergens: ['Huevo', 'Mostaza'],
+            tag: null
+          },
+          {
+            name: 'Flamenquín de solomillo y jamón ibérico sobre crema de queso',
+            desc: 'Con guarnición',
+            price: '7,90 €',
+            img: './img/carta/carnes/flamenquin-solomillo.jpg',
+            allergens: ['Gluten', 'Huevo', 'Lácteos'],
+            tag: 'Casero'
+          }
+        ]
+      },
+      {
+        id: 'de-la-mar',
+        title: 'De la mar',
+        subtitle: 'Atún de almadraba, adobo tradicional y frituras de la bahía',
+        items: [
+          {
+            name: 'Solomillo de atún encebollado',
+            desc: 'Sabor de almadraba',
+            price: '6,90 €',
+            img: './img/carta/de-la-mar/solomillo-atun-encebollado.jpg',
+            allergens: ['Pescado'],
+            tag: 'Almadraba'
+          },
+          {
+            name: 'Taquitos de cazón en adobo',
+            desc: 'Bienmesabe tradicional',
+            price: '4,90 €',
+            img: './img/carta/de-la-mar/taquitos-cazon.jpg',
+            allergens: ['Gluten', 'Pescado'],
+            tag: 'Bienmesabe'
+          },
+          {
+            name: 'Pavías de merluza',
+            desc: 'Destacado del menú',
+            price: '5,90 €',
+            img: './img/carta/de-la-mar/pavia-merluza.jpg',
+            allergens: ['Gluten', 'Pescado'],
+            tag: 'Destacado'
+          },
+          {
+            name: 'Saquitos de almejas a la marinera',
+            desc: '4 unidades',
+            price: '4,90 €',
+            img: './img/carta/de-la-mar/saquitos-almejas.jpg',
+            allergens: ['Gluten', 'Moluscos'],
+            tag: null
+          }
+        ]
+      },
+      {
+        id: 'desayunos-taberneros',
+        title: 'Desayunos taberneros',
+        subtitle: 'Mañanas con sabor isleño, café aromático y zumo recién exprimido',
+        items: [
+          {
+            name: 'Desayuno Isleño',
+            desc: 'Café o infusión, tostada entera con aceite y tomate en rodajas o salmorejo y zumo de naranja natural',
+            price: '4,30 €',
+            img: './img/carta/desayunos-taberneros/desayuno-isleno.jpg',
+            allergens: ['Gluten'],
+            tag: 'Mañanas'
+          },
+          {
+            name: 'Desayuno Saludable',
+            desc: 'Café o infusión, media tostada con aguacate y sésamo, yogur con miel y nueces',
+            price: '4,50 €',
+            img: './img/carta/desayunos-taberneros/desayuno-saludable.jpg',
+            allergens: ['Gluten', 'Lácteos', 'Frutos secos', 'Sésamo'],
+            tag: 'Vegetariano'
+          },
+          {
+            name: 'Desayuno Jamonero',
+            desc: 'Café o infusión, tostada entera con jamón y tomate en rodajas o salmorejo y zumo de naranja natural',
+            price: '5,60 €',
+            img: './img/carta/desayunos-taberneros/desayuno-jamonero.jpg',
+            allergens: ['Gluten'],
+            tag: 'Completo'
+          }
+        ]
+      },
+      {
+        id: 'bebidas-y-panes',
+        title: 'Bebidas y panes',
+        subtitle: 'Cafetería, zumos naturales y panadería artesana de La Isla',
+        items: [
+          {
+            name: 'Café / Café sin lactosa / Café bombón',
+            desc: 'Café 1,40 € · Sin lactosa 1,50 € · Bombón 1,80 €',
+            price: '1,40 €',
+            img: './img/carta/bebidas/cafe.jpg',
+            allergens: ['Lácteos'],
+            tag: 'Cafetería'
+          },
+          {
+            name: 'ColaCao / ColaCao Vaso Grande',
+            desc: 'Normal 1,50 € · Vaso grande 1,70 €',
+            price: '1,50 €',
+            img: './img/carta/bebidas/cafe.jpg',
+            allergens: ['Gluten', 'Lácteos'],
+            tag: null
+          },
+          {
+            name: 'Infusiones',
+            desc: 'Variedad de infusiones',
+            price: '1,20 €',
+            img: './img/carta/bebidas/cafe.jpg',
+            allergens: [],
+            tag: 'Vegano'
+          },
+          {
+            name: 'Zumo de naranja natural',
+            desc: 'Recién exprimido (Embotellados 2,00 €)',
+            price: '2,20 €',
+            img: './img/carta/bebidas/zumo-naranja.jpg',
+            allergens: [],
+            tag: 'Natural'
+          },
+          {
+            name: 'Elige tu pan (1/2 o entero)',
+            desc: 'Mollete (0,45 €/0,90 €), Viena (0,45 €/0,90 €), Viena Integral (0,45 €/0,90 €), Pan de Semillas (0,50 €/1,00 €)',
+            price: '0,45 €',
+            img: './img/carta/bebidas/cafe.jpg',
+            allergens: ['Gluten', 'Sésamo'],
+            tag: 'Panadería'
+          }
+        ]
+      }
+    ];
+
+    // 3. HORARIOS SEMANALES DEL LOCAL
+    const WEEKLY_SCHEDULE = [
+      { day: 1, name: 'Lunes', text: '08:30 – 15:30  |  20:00 – 23:30', slots: [[8*60+30, 15*60+30], [20*60, 23*60+30]] },
+      { day: 2, name: 'Martes', text: '08:30 – 15:30  |  20:00 – 23:30', slots: [[8*60+30, 15*60+30], [20*60, 23*60+30]] },
+      { day: 3, name: 'Miércoles', text: '08:30 – 15:30  |  20:00 – 23:30', slots: [[8*60+30, 15*60+30], [20*60, 23*60+30]] },
+      { day: 4, name: 'Jueves', text: '08:30 – 15:30  |  20:00 – 23:30', slots: [[8*60+30, 15*60+30], [20*60, 23*60+30]] },
+      { day: 5, name: 'Viernes', text: '08:30 – 15:30  |  20:00 – 00:30', slots: [[8*60+30, 15*60+30], [20*60, 24*60+30]] },
+      { day: 6, name: 'Sábado', text: '12:00 – 16:00  |  20:00 – 00:30', slots: [[12*60, 16*60], [20*60, 24*60+30]] },
+      { day: 0, name: 'Domingo', text: '12:00 – 16:00  |  20:00 – 23:30', slots: [[12*60, 16*60], [20*60, 23*60+30]] }
+    ];
+
+    // Estado de la interfaz
+    const appState = {
+      activeSectionId: 'all',
+      searchQuery: '',
+      excludedAllergens: new Set(),
+      showAll14Allergens: false
+    };
+
+    // ==================== FALLBACK IMÁGENES DE PLATOS ====================
+    function handleDishImageError(imgEl, sectionLabel) {
+      const parent = imgEl.parentElement;
+      if (!parent || parent.dataset.fallbackApplied === 'true') return;
+      parent.dataset.fallbackApplied = 'true';
+      imgEl.style.display = 'none';
+
+      const placeholder = document.createElement('div');
+      placeholder.className = 'w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-bottle to-bottleDeep text-parchment';
+      placeholder.innerHTML = `
+        <svg class="w-7 h-7 text-gold mb-1 opacity-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 20h18M9 20a7 7 0 0114 0M16 10v3M13 10h6" />
+        </svg>
+        <span class="text-[9px] uppercase tracking-[0.2em] text-goldSoft font-bold leading-tight">${sectionLabel}</span>
+      `;
+      parent.insertBefore(placeholder, imgEl);
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+      renderSectionTabs();
+      renderAllergenButtons();
+      renderAllergenLegend();
+      renderMenu();
+      renderSchedule();
+      mountBookingForms();
+      bindEvents();
+    });
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-open');
+      const closeIcon = document.getElementById('icon-close');
+      const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden', !show);
+      openIcon.classList.toggle('hidden', show);
+      closeIcon.classList.toggle('hidden', !show);
+    }
+
+    function bindEvents() {
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => toggleMobileMenu(false)));
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        appState.searchQuery = e.target.value.trim().toLowerCase();
+        renderMenu();
+      });
+
+      document.getElementById('toggle-14-allergens').addEventListener('click', (e) => {
+        appState.showAll14Allergens = !appState.showAll14Allergens;
+        e.target.textContent = appState.showAll14Allergens ? 'Ver principales' : 'Mostrar los 14 alérgenos UE';
+        renderAllergenButtons();
+      });
+
+      document.getElementById('clear-allergens-btn').addEventListener('click', () => {
+        appState.excludedAllergens.clear();
+        renderAllergenButtons();
+        renderMenu();
+      });
+    }
+
+    // ==================== RENDERIZADO DE PESTAÑAS Y ALÉRGENOS ====================
+    function renderSectionTabs() {
+      const container = document.getElementById('section-tabs');
+      const tabs = [{ id: 'all', title: 'Toda la Carta' }, ...CARTA_SECCIONES.map(s => ({ id: s.id, title: s.title }))];
+
+      container.innerHTML = tabs.map(t => {
+        const active = appState.activeSectionId === t.id;
+        return `
+          <button
+            type="button"
+            onclick="selectSectionTab('${t.id}')"
+            class="shrink-0 px-5 py-3 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
+              active
+                ? 'bg-bottle text-parchment shadow-sm'
+                : 'bg-ivory text-charcoal/80 hover:text-bottle border border-charcoal/10'
+            }"
+          >${t.title}</button>
+        `;
+      }).join('');
+    }
+
+    function selectSectionTab(sectionId) {
+      appState.activeSectionId = sectionId;
+      renderSectionTabs();
+      renderMenu();
+    }
+
+    function renderAllergenButtons() {
+      const wrap = document.getElementById('allergen-buttons-wrap');
+      const list = appState.showAll14Allergens ? ALLERGENS_UE : ALLERGENS_UE.filter(a => a.featured);
+
+      wrap.innerHTML = list.map(a => {
+        const excluded = appState.excludedAllergens.has(a.id);
+        return `
+          <button
+            type="button"
+            onclick="toggleExcludeAllergen('${a.id}')"
+            aria-pressed="${excluded}"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+              excluded
+                ? 'bg-burgundy text-parchment border-burgundy shadow-sm ring-2 ring-burgundy/25'
+                : 'bg-parchment hover:bg-parchmentDark text-charcoal border-charcoal/15'
+            }"
+          >
+            <span aria-hidden="true">${a.icon}</span>
+            <span>Excluir ${a.id}</span>
+            ${excluded ? '<span class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/20">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const clearBtn = document.getElementById('clear-allergens-btn');
+      const countEl = document.getElementById('excluded-count');
+      if (appState.excludedAllergens.size > 0) {
+        clearBtn.classList.remove('hidden');
+        countEl.textContent = appState.excludedAllergens.size;
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function toggleExcludeAllergen(allergenId) {
+      if (appState.excludedAllergens.has(allergenId)) {
+        appState.excludedAllergens.delete(allergenId);
+      } else {
+        appState.excludedAllergens.add(allergenId);
+      }
+      renderAllergenButtons();
+      renderMenu();
+    }
+
+    function resetAllFilters() {
+      appState.activeSectionId = 'all';
+      appState.searchQuery = '';
+      appState.excludedAllergens.clear();
+      document.getElementById('search-input').value = '';
+      renderSectionTabs();
+      renderAllergenButtons();
+      renderMenu();
+    }
+
+    function renderAllergenLegend() {
+      const legend = document.getElementById('allergen-legend');
+      legend.innerHTML = ALLERGENS_UE.map(a => `
+        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-parchment border border-charcoal/10 text-xs font-medium text-charcoal">
+          <span>${a.icon}</span>
+          <span class="truncate">${a.id}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== RENDERIZADO DE LA CARTA ====================
+    function renderMenu() {
+      const container = document.getElementById('menu-sections-container');
+      const emptyBox = document.getElementById('empty-menu-box');
+      const counter = document.getElementById('menu-counter');
+
+      const sectionsToEvaluate = appState.activeSectionId === 'all'
+        ? CARTA_SECCIONES
+        : CARTA_SECCIONES.filter(s => s.id === appState.activeSectionId);
+
+      let totalVisibleDishes = 0;
+
+      const htmlBlocks = sectionsToEvaluate.map(section => {
+        const validItems = section.items.filter(item => {
+          const matchesSearch =
+            !appState.searchQuery ||
+            item.name.toLowerCase().includes(appState.searchQuery) ||
+            item.desc.toLowerCase().includes(appState.searchQuery) ||
+            section.title.toLowerCase().includes(appState.searchQuery);
+
+          const hasExcludedAllergen = item.allergens.some(al => appState.excludedAllergens.has(al));
+          return matchesSearch && !hasExcludedAllergen;
+        });
+
+        if (validItems.length === 0) return '';
+        totalVisibleDishes += validItems.length;
+
+        const cardsHtml = validItems.map(item => {
+          const allergenTags = item.allergens.length > 0
+            ? item.allergens.map(alName => {
+                const info = ALLERGENS_UE.find(x => x.id === alName);
+                const icon = info ? info.icon : '•';
+                const cls = info ? info.badgeClass : 'bg-stone-100 text-stone-800 border-stone-200';
+                return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium border ${cls}">${icon} ${alName}</span>`;
+              }).join('')
+            : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">✓ Sin alérgenos declarados</span>`;
+
+          return `
+            <article class="dish-card bg-ivory rounded-2xl p-4 sm:p-5 border border-charcoal/10 shadow-editorial flex gap-4 items-start">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-parchmentDark shrink-0 border border-gold/20 relative">
+                <img
+                  src="${item.img}"
+                  alt="${item.name}"
+                  class="w-full h-full object-cover"
+                  onerror="handleDishImageError(this, '${section.title}')"
+                />
+              </div>
+
+              <div class="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="font-editorial text-xl sm:text-[22px] font-bold text-charcoal leading-snug">
+                      ${item.name}
+                    </h4>
+                    <span class="font-bold text-base sm:text-lg text-gold whitespace-nowrap shrink-0">
+                      ${item.price}
+                    </span>
+                  </div>
+
+                  ${item.tag ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-burgundy/10 text-burgundy">${item.tag}</span>` : ''}
+
+                  <p class="text-xs sm:text-sm text-charcoal/75 mt-1.5 leading-relaxed">
+                    ${item.desc}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 pt-2 border-t border-parchmentDark">
+                  ${allergenTags}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b-2 border-gold/35">
+              <div>
+                <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-bottle">${section.title}</h3>
+                <p class="text-xs sm:text-sm text-charcoal/70">${section.subtitle}</p>
+              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">${validItems.length} ${validItems.length === 1 ? 'propuesta' : 'propuestas'}</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      counter.textContent = `Mostrando ${totalVisibleDishes} ${totalVisibleDishes === 1 ? 'plato apto' : 'platos aptos'}${
+        appState.excludedAllergens.size > 0 ? ' (filtrado por alérgenos)' : ''
+      }`;
+
+      if (totalVisibleDishes === 0) {
+        container.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+      } else {
+        emptyBox.classList.add('hidden');
+        container.innerHTML = htmlBlocks;
+      }
+    }
+
+    // ==================== HORARIOS EN TIEMPO REAL ====================
+    function renderSchedule() {
+      const now = new Date();
+      const currentDay = now.getDay();
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+      const todayInfo = WEEKLY_SCHEDULE.find(d => d.day === currentDay);
+      let isOpen = false;
+      if (todayInfo) {
+        isOpen = todayInfo.slots.some(([start, end]) => nowMinutes >= start && nowMinutes < end);
+      }
+
+      const heroBadge = document.getElementById('live-status-hero');
+      const schedBadge = document.getElementById('schedule-badge');
+
+      if (isOpen) {
+        heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-emerald-200 font-semibold">Abierto ahora en La Isla</span>`;
+        schedBadge.textContent = 'Abierto ahora';
+        schedBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+      } else {
+        heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Abierto desde las 08:30 / 20:00 h</span>`;
+        schedBadge.textContent = 'Próxima apertura';
+        schedBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30';
+      }
+
+      const listEl = document.getElementById('weekly-hours-list');
+      listEl.innerHTML = WEEKLY_SCHEDULE.map(row => {
+        const isToday = row.day === currentDay;
+        return `
+          <li class="flex items-center justify-between py-2 px-3 rounded-xl ${
+            isToday ? 'bg-gold/20 text-parchment font-bold border border-gold/40' : 'text-parchment/80'
+          }">
+            <span>${row.name} ${isToday ? '(Hoy)' : ''}</span>
+            <span class="font-mono text-xs">${row.text}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // ==================== SISTEMA DE RESERVAS ("RESERVAR CON GOOGLE" + WHATSAPP) ====================
+    function getTodayDateString() {
+      const d = new Date();
+      const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    const SHIFT_TIMES = {
+      desayuno: ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30'],
+      almuerzo: ['13:00', '13:30', '14:00', '14:30', '15:00'],
+      cena: ['20:30', '21:00', '21:30', '22:00', '22:30', '23:00']
+    };
+
+    function createBookingFormMarkup(prefix) {
+      const today = getTodayDateString();
+      const initialHours = SHIFT_TIMES.almuerzo;
+
+      return `
+        <form id="${prefix}-form" class="space-y-5" onsubmit="submitReservation(event, '${prefix}')">
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="${prefix}-guests" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Comensales</label>
+              <select id="${prefix}-guests" class="w-full px-3.5 py-3 rounded-xl bg-parchment border border-charcoal/15 text-sm font-semibold text-charcoal focus:outline-none focus:border-gold">
+                <option value="2 personas" selected>2 personas</option>
+                <option value="1 persona">1 persona</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+                <option value="5 personas">5 personas</option>
+                <option value="6 personas">6 personas</option>
+                <option value="8+ personas (Grupo)">8+ personas (Grupo)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="${prefix}-zone" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Zona preferida</label>
+              <select id="${prefix}-zone" class="w-full px-3.5 py-3 rounded-xl bg-parchment border border-charcoal/15 text-sm font-semibold text-charcoal focus:outline-none focus:border-gold">
+                <option value="Salón Abacería" selected>Salón Abacería</option>
+                <option value="Terraza exterior">Terraza exterior</option>
+                <option value="Barra / Mesas altas">Barra / Mesas altas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="${prefix}-date" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Fecha</label>
+              <input
+                type="date"
+                id="${prefix}-date"
+                value="${today}"
+                min="${today}"
+                required
+                class="w-full px-3.5 py-3 rounded-xl bg-parchment border border-charcoal/15 text-sm font-semibold text-charcoal focus:outline-none focus:border-gold"
+              />
+            </div>
+
+            <div>
+              <label for="${prefix}-shift" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Turno</label>
+              <select id="${prefix}-shift" onchange="updateShiftHours('${prefix}')" class="w-full px-3.5 py-3 rounded-xl bg-parchment border border-charcoal/15 text-sm font-semibold text-charcoal focus:outline-none focus:border-gold">
+                <option value="desayuno">Desayunos Taberneros (Mañana)</option>
+                <option value="almuerzo" selected>Almuerzo (Mediodía)</option>
+                <option value="cena">Cena / Tapeo (Noche)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">Hora exacta</span>
+            <div id="${prefix}-hours-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              ${initialHours.map((h, i) => `
+                <button
+                  type="button"
+                  data-hour="${h}"
+                  onclick="pickHour('${prefix}', '${h}')"
+                  class="hour-chip py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+                    i === 1
+                      ? 'bg-bottle text-parchment border-bottle shadow-sm'
+                      : 'bg-parchment hover:bg-parchmentDark text-charcoal border-charcoal/15'
+                  }"
+                >${h}</button>
+              `).join('')}
+            </div>
+            <input type="hidden" id="${prefix}-selected-hour" value="${initialHours[1]}" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="${prefix}-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Nombre y apellidos *</label>
+              <input type="text" id="${prefix}-name" required placeholder="Ej. Carlos Mendoza" class="w-full px-3.5 py-3 rounded-xl bg-parchment border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label for="${prefix}-notes" class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Alergias o notas</label>
+              <input type="text" id="${prefix}-notes" placeholder="Ej. Sin gluten, trona bebé..." class="w-full px-3.5 py-3 rounded-xl bg-parchment border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-bottle hover:bg-bottleDeep text-parchment font-bold text-base shadow-md transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-gold text-charcoal flex items-center justify-center text-[11px] font-extrabold">G</span>
+            Confirmar Reserva en La Taberna
+          </button>
+        </form>
+
+        <!-- Vista de Confirmación + WhatsApp Directo -->
+        <div id="${prefix}-success" class="hidden text-center space-y-5 py-2">
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold">✓</div>
+          <div class="space-y-1.5">
+            <span class="text-xs uppercase tracking-widest text-emerald-800 font-bold">Reserva Preparada</span>
+            <h4 class="font-editorial text-3xl font-bold text-charcoal">¡Gracias por elegirnos!</h4>
+            <p id="${prefix}-summary-text" class="text-sm text-charcoal/80 max-w-md mx-auto leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a id="${prefix}-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition-colors">
+              Enviar reserva por WhatsApp (644 02 75 92)
+            </a>
+            <button type="button" onclick="resetReservationForm('${prefix}')" class="py-3.5 px-4 rounded-xl border border-charcoal/15 hover:bg-parchment text-charcoal text-sm font-semibold cursor-pointer">
+              Modificar
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function mountBookingForms() {
+      document.getElementById('inline-booking-slot').innerHTML = createBookingFormMarkup('inline');
+      document.getElementById('modal-booking-slot').innerHTML = createBookingFormMarkup('modal');
+    }
+
+    function updateShiftHours(prefix) {
+      const shift = document.getElementById(`${prefix}-shift`).value;
+      const hours = SHIFT_TIMES[shift] || SHIFT_TIMES.almuerzo;
+      const grid = document.getElementById(`${prefix}-hours-grid`);
+      document.getElementById(`${prefix}-selected-hour`).value = hours[0];
+
+      grid.innerHTML = hours.map((h, i) => `
+        <button
+          type="button"
+          data-hour="${h}"
+          onclick="pickHour('${prefix}', '${h}')"
+          class="hour-chip py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+            i === 0
+              ? 'bg-bottle text-parchment border-bottle shadow-sm'
+              : 'bg-parchment hover:bg-parchmentDark text-charcoal border-charcoal/15'
+          }"
+        >${h}</button>
+      `).join('');
+    }
+
+    function pickHour(prefix, hour) {
+      document.getElementById(`${prefix}-selected-hour`).value = hour;
+      const grid = document.getElementById(`${prefix}-hours-grid`);
+      grid.querySelectorAll('.hour-chip').forEach(btn => {
+        const selected = btn.dataset.hour === hour;
+        btn.className = selected
+          ? 'hour-chip py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-bottle text-parchment border-bottle shadow-sm'
+          : 'hour-chip py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-parchment hover:bg-parchmentDark text-charcoal border-charcoal/15';
+      });
+    }
+
+    function submitReservation(event, prefix) {
+      event.preventDefault();
+
+      const guests = document.getElementById(`${prefix}-guests`).value;
+      const zone = document.getElementById(`${prefix}-zone`).value;
+      const dateRaw = document.getElementById(`${prefix}-date`).value;
+      const hour = document.getElementById(`${prefix}-selected-hour`).value;
+      const name = document.getElementById(`${prefix}-name`).value.trim();
+      const notes = document.getElementById(`${prefix}-notes`).value.trim();
+
+      const [y, m, d] = dateRaw.split('-');
+      const dateFormatted = `${d}/${m}/${y}`;
+
+      document.getElementById(`${prefix}-summary-text`).innerHTML =
+        `Mesa para <strong>${guests}</strong> (${zone}) a nombre de <strong>${name}</strong> el <strong>${dateFormatted}</strong> a las <strong>${hour} h</strong>.`;
+
+      const waText = encodeURIComponent(
+        `Hola, me gustaría confirmar una reserva en *La Taberna de San Francisco*:\n` +
+        `• Nombre: ${name}\n` +
+        `• Comensales: ${guests}\n` +
+        `• Zona: ${zone}\n` +
+        `• Fecha: ${dateFormatted}\n` +
+        `• Hora: ${hour} h` +
+        (notes ? `\n• Notas/Alergias: ${notes}` : '')
+      );
+
+      document.getElementById(`${prefix}-wa-btn`).href = `https://wa.me/34644027592?text=${waText}`;
+      document.getElementById(`${prefix}-form`).classList.add('hidden');
+      document.getElementById(`${prefix}-success`).classList.remove('hidden');
+    }
+
+    function resetReservationForm(prefix) {
+      document.getElementById(`${prefix}-form`).classList.remove('hidden');
+      document.getElementById(`${prefix}-success`).classList.add('hidden');
+    }
+
+    // ==================== CONTROL DEL MODAL ====================
+    function openBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'booking-modal') closeBookingModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBookingModal();
+    });
+  </script>
+</body>
+</html>
